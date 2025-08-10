@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual-Brand Social Media Strategy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc; /* slate-50 */
+        }
+        .nav-link.active {
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+        }
+        .brand-tab.active {
+            border-color: #2563eb; /* blue-600 */
+            background-color: #eff6ff; /* blue-50 */
+            color: #1e40af; /* blue-800 */
+        }
+        .voyages-tab.active {
+            border-color: #d97706; /* amber-600 */
+            background-color: #fffbeb; /* amber-50 */
+            color: #92400e; /* amber-800 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .carousel-item {
+             min-height: 400px;
+        }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 border-b border-slate-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex-shrink-0">
+                    <a href="#hero" class="text-xl font-bold text-slate-900">Dual-Brand Blueprint</a>
+                </div>
+                <div class="hidden md:block">
+                    <nav class="flex items-center space-x-8">
+                        <a href="#onion-insights" class="nav-link text-slate-600 hover:text-blue-600 transition-colors duration-200">🧅 Onion Insights</a>
+                        <a href="#voyages-overland" class="nav-link text-slate-600 hover:text-amber-600 transition-colors duration-200">🗺️ Voyages Overland</a>
+                        <a href="#synergy" class="nav-link text-slate-600 hover:text-purple-600 transition-colors duration-200">✨ Synergy & Wildcards</a>
+                    </nav>
+                </div>
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-slate-600 hover:text-slate-900">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <nav class="flex flex-col items-center space-y-4 py-4">
+                <a href="#onion-insights" class="nav-link text-slate-600 hover:text-blue-600">🧅 Onion Insights</a>
+                <a href="#voyages-overland" class="nav-link text-slate-600 hover:text-amber-600">🗺️ Voyages Overland</a>
+                <a href="#synergy" class="nav-link text-slate-600 hover:text-purple-600">✨ Synergy & Wildcards</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="pt-16">
+        <section id="hero" class="py-20 lg:py-32 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight text-slate-900">
+                    A Strategic Digital Blueprint for <span class="text-blue-600">Dual-Brand</span> Dominance
+                </h1>
+                <p class="mt-6 max-w-3xl mx-auto text-lg md:text-xl text-slate-600">
+                    An interactive presentation of the social media strategy for Onion Insights and Voyages Overland. This blueprint moves beyond simple posting schedules to architect a cohesive digital ecosystem built on deep brand understanding and innovative growth.
+                </p>
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                    <a href="#onion-insights" class="block p-8 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 transition-all duration-300">
+                        <h2 class="text-2xl font-bold text-blue-800">🧅 Onion Insights</h2>
+                        <p class="mt-2 text-slate-600">Explore the B2B strategy to establish authority in the Customer Experience (CX) space on LinkedIn.</p>
+                    </a>
+                    <a href="#voyages-overland" class="block p-8 bg-slate-50 hover:bg-white rounded-2xl shadow-sm hover:shadow-xl border border-slate-200 transition-all duration-300">
+                        <h2 class="text-2xl font-bold text-amber-800">🗺️ Voyages Overland</h2>
+                        <p class="mt-2 text-slate-600">Discover the B2C strategy to build a community of modern explorers on Instagram.</p>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="onion-insights" class="py-20 lg:py-24">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-blue-900">🧅 Onion Insights Strategy</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Establishing Authority & Driving B2B Conversion on LinkedIn.</p>
+                </div>
+
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-200">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Brand Positioning: The B2B Storyteller's Compass</h3>
+                         <div class="grid md:grid-cols-3 gap-6 text-center">
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-lg">Who We Are</h4>
+                                <p class="text-sm text-slate-600 mt-2">A global CX measurement firm turning data into compelling, actionable narratives that drive profitability.</p>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-lg">What We Stand For</h4>
+                                <p class="text-sm text-slate-600 mt-2">The strategic application of data-driven storytelling to achieve business excellence, guided by the ethos: "Those who tell the Stories Rule the World."</p>
+                            </div>
+                            <div class="bg-blue-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-blue-800 text-lg">Why Follow Us</h4>
+                                <p class="text-sm text-slate-600 mt-2">Access expert analysis on decoding customer behavior and mastering CX measurement to unlock sustainable growth.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-slate-200 mb-6">
+                        <nav id="onion-tabs" class="-mb-px flex space-x-2 sm:space-x-4 overflow-x-auto">
+                            <button data-target="onion-pillars" class="brand-tab active whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Content Pillars</button>
+                            <button data-target="onion-plan" class="brand-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">30-Day Plan</button>
+                            <button data-target="onion-posts" class="brand-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Post Examples</button>
+                            <button data-target="onion-growth" class="brand-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Growth Strategy</button>
+                        </nav>
+                    </div>
+
+                    <div id="onion-content">
+                        <div id="onion-pillars" class="tab-content">
+                            <p class="text-slate-600 mb-6">Four primary content pillars form the backbone of the LinkedIn strategy, each designed to address a specific aspect of the brand's identity and business objectives.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">CX Mastery & Methodologies</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Deep dives into the mechanics of mystery shopping and CX measurement to showcase core services and build credibility.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">Data-Driven Storytelling</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Anonymized case studies and industry trend analysis to prove ROI and demonstrate value.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">Thought Leadership</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Visionary content from leadership on the future of CX to build a powerful brand halo.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">Company Culture & Talent</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Posts about the team and shopper network to humanize the brand and support recruitment.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="onion-plan" class="tab-content hidden">
+                           <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left text-slate-500">
+                                    <thead class="text-xs text-slate-700 uppercase bg-slate-100">
+                                        <tr>
+                                            <th scope="col" class="px-6 py-3">Week</th>
+                                            <th scope="col" class="px-6 py-3">Pillar</th>
+                                            <th scope="col" class="px-6 py-3">Format / Title</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="bg-white border-b"><td class="px-6 py-4">1</td><td class="px-6 py-4">CX Mastery</td><td class="px-6 py-4">Text Post: "The 3 'Moments of Truth' You're Missing"</td></tr>
+                                        <tr class="bg-slate-50 border-b"><td class="px-6 py-4">1</td><td class="px-6 py-4">Data Storytelling</td><td class="px-6 py-4">Carousel: "Case Study: How a Retailer Cut Cart Abandonment"</td></tr>
+                                        <tr class="bg-white border-b"><td class="px-6 py-4">2</td><td class="px-6 py-4">Thought Leadership</td><td class="px-6 py-4">Text Post (Quote): "Profit is a lagging indicator of customer happiness."</td></tr>
+                                        <tr class="bg-slate-50 border-b"><td class="px-6 py-4">2</td><td class="px-6 py-4">Data Storytelling</td><td class="px-6 py-4">Text Post: "Deconstructing the Debacle: A CX Post-Mortem"</td></tr>
+                                        <tr class="bg-white border-b"><td class="px-6 py-4">3</td><td class="px-6 py-4">Data Storytelling</td><td class="px-6 py-4">Testimonial Graphic: Featuring a quote from a client.</td></tr>
+                                        <tr class="bg-slate-50 border-b"><td class="px-6 py-4">4</td><td class="px-6 py-4">Data Storytelling</td><td class="px-6 py-4">Video (Interview Snippet): "Our Director on the biggest mistake brands make..."</td></tr>
+                                        <tr class="bg-white border-b"><td class="px-6 py-4">4</td><td class="px-6 py-4">Community</td><td class="px-6 py-4">Text Post: "Friday Q&A: Ask our CX experts anything!"</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="onion-posts" class="tab-content hidden">
+                            <div class="bg-slate-100 p-6 rounded-lg">
+                                <h4 class="font-bold text-slate-800 mb-4">Example LinkedIn Post</h4>
+                                <div class="bg-white rounded-lg shadow-md max-w-xl mx-auto p-4 border border-slate-200">
+                                    <div class="flex items-center mb-3">
+                                        <div class="w-12 h-12 bg-blue-800 text-white flex items-center justify-center rounded-full font-bold text-2xl">O</div>
+                                        <div class="ml-3">
+                                            <p class="font-semibold text-slate-900 text-sm">Onion Insights</p>
+                                            <p class="text-xs text-slate-500">12,450 followers</p>
+                                        </div>
+                                    </div>
+                                    <div class="text-sm text-slate-800 space-y-3">
+                                        <p>Most brands use mystery shopping to check boxes. They're asking the wrong questions. The single biggest mistake is focusing on <strong>what</strong> happened, not <strong>why</strong> it happened.</p>
+                                        <p>A mystery shopper reports a 10-minute queue. A typical report stops there. But the real insight—the insight that drives profit—isn't the *what*. It's the *why*.</p>
+                                        <p>Was the staff member overwhelmed? Was the POS system lagging? Was a new employee left alone during a peak rush?</p>
+                                        <p>This is the "moment of truth" story that we uncover. At Onion Insights, we don't just collect data. We decode the narrative.</p>
+                                        <p class="text-blue-700">#OnionInsights #CustomerExperience #CX #DataStorytelling</p>
+                                    </div>
+                                    <div class="mt-4 pt-2 border-t border-slate-200 flex space-x-6 text-slate-500">
+                                        <span class="flex items-center text-sm">👍 Like</span>
+                                        <span class="flex items-center text-sm">💬 Comment</span>
+                                        <span class="flex items-center text-sm">↪️ Share</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="onion-growth" class="tab-content hidden">
+                             <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start">
+                                    <span class="text-blue-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Proactive Outbound Engagement:</strong> Dedicate time daily to leaving insightful, value-adding comments on posts from target industry leaders and potential client companies.</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Leadership Amplification:</strong> Establish a process for key team members to actively share and comment on company posts from their personal profiles to amplify reach into their high-value networks.</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Strategic LinkedIn Ads:</strong> Promote high-value assets like whitepapers and case studies to precisely defined audiences using LinkedIn's Lead Gen Forms for frictionless lead capture.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="voyages-overland" class="py-20 lg:py-24 bg-amber-50/30">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-amber-900">🗺️ Voyages Overland Strategy</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Building a Community of Modern Explorers on Instagram.</p>
+                </div>
+
+                <div class="bg-white p-6 sm:p-8 rounded-2xl shadow-lg border border-slate-200">
+                    <div class="mb-8">
+                        <h3 class="text-2xl font-bold text-slate-900 mb-4">Brand Positioning: The Forge for Authentic Adventure</h3>
+                         <div class="grid md:grid-cols-3 gap-6 text-center">
+                            <div class="bg-amber-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-amber-800 text-lg">Who We Are</h4>
+                                <p class="text-sm text-slate-600 mt-2">A specialized tour operator offering authentic, community-centric overlanding expeditions across India for genuine adventurers.</p>
+                            </div>
+                            <div class="bg-amber-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-amber-800 text-lg">What We Stand For</h4>
+                                <p class="text-sm text-slate-600 mt-2">Responsible, eco-friendly, and profoundly authentic travel where the journey is the destination and "Home is where we park it."</p>
+                            </div>
+                            <div class="bg-amber-50 p-6 rounded-lg">
+                                <h4 class="font-bold text-amber-800 text-lg">Why Follow Us</h4>
+                                <p class="text-sm text-slate-600 mt-2">A portal to vicarious adventure and raw inspiration, showcasing the untamed heart of India and the genuine camaraderie of the road.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-b border-slate-200 mb-6">
+                        <nav id="voyages-tabs" class="-mb-px flex space-x-2 sm:space-x-4 overflow-x-auto">
+                            <button data-target="voyages-pillars" class="voyages-tab active whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Content Pillars</button>
+                            <button data-target="voyages-posts" class="voyages-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Post Examples</button>
+                            <button data-target="voyages-audit" class="voyages-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Performance Audit</button>
+                            <button data-target="voyages-growth" class="voyages-tab whitespace-nowrap py-3 px-4 border-b-2 font-medium text-sm rounded-t-lg">Growth Strategy</button>
+                        </nav>
+                    </div>
+
+                    <div id="voyages-content">
+                        <div id="voyages-pillars" class="tab-content">
+                            <p class="text-slate-600 mb-6">Four content pillars guide the Instagram strategy, creating a rich content mix that appeals to the adventurer's mindset.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">The Epic Journey (Aspiration)</h4>
+                                    <p class="text-sm text-slate-600 mt-1">High-quality, awe-inspiring photos and Reels of breathtaking landscapes to sell the dream of adventure.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">The Overlander's Life (Authenticity)</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Behind-the-scenes, candid shots of camp life to build trust and show the real experience.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">The Practical Guide (Value)</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Educational content like packing lists and travel tips to position the brand as a trusted expert.</p>
+                                </div>
+                                <div class="p-4 bg-slate-50 rounded-lg">
+                                    <h4 class="font-bold text-slate-800">The Community (Connection)</h4>
+                                    <p class="text-sm text-slate-600 mt-1">Featuring user-generated content (UGC) and traveler stories to foster a sense of belonging.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="voyages-posts" class="tab-content hidden">
+                            <div class="bg-slate-900 p-6 rounded-lg">
+                                <h4 class="font-bold text-white mb-4">Example Instagram Carousel Post</h4>
+                                <div id="insta-carousel" class="max-w-sm mx-auto bg-white rounded-lg overflow-hidden shadow-xl">
+                                    <div class="relative h-96">
+                                        <div class="carousel-slides w-full h-full">
+                                            <div class="carousel-item active w-full h-full">
+                                                <img src="http://googleusercontent.com/image_generation_content/2" alt="Starry night over mountains with text overlay" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="carousel-item hidden w-full h-full">
+                                                <img src="http://googleusercontent.com/image_generation_content/3" alt="Two overlanding trucks parked by a turquoise river in Spiti Valley" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="carousel-item hidden w-full h-full">
+                                                <img src="http://googleusercontent.com/image_generation_content/4" alt="Travelers laughing around a bonfire at dusk" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="carousel-item hidden w-full h-full">
+                                                 <img src="http://googleusercontent.com/image_generation_content/5" alt="View from inside a tent looking out at a misty mountain landscape" class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="carousel-item hidden p-4 text-center bg-slate-800 text-white" style="display: flex; flex-direction: column; justify-content: center; align-items: center;">
+                                                <h5 class="text-xl font-bold">Your adventure is waiting.</h5><p class="mt-2">Our 2025 expeditions are booking now. Link in Bio.</p>
+                                            </div>
+                                        </div>
+                                        <button class="carousel-prev absolute top-1/2 left-2 transform -translate-y-1/2 bg-white/50 hover:bg-white rounded-full p-1 transition-colors">
+                                            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                                        </button>
+                                        <button class="carousel-next absolute top-1/2 right-2 transform -translate-y-1/2 bg-white/50 hover:bg-white rounded-full p-1 transition-colors">
+                                            <svg class="w-6 h-6 text-slate-800" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                                        </button>
+                                    </div>
+                                    <div class="p-3">
+                                        <p class="text-sm"><strong class="font-semibold">voyagesoverland</strong> Some trips take you places. Others change you. In the heart of the Himalayas, the world feels different. Quieter. Wilder. More real. ✨</p>
+                                        <p class="text-sm text-slate-500 mt-1">#VoyagesOverland #SpitiValley #HimalayanAdventures #OverlandingIndia</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="voyages-audit" class="tab-content hidden">
+                            <p class="text-slate-600 mb-6">A critical analysis of a typical post reveals key areas for improvement, transforming a simple photo into a story-driven, high-engagement carousel.</p>
+                            <div class="grid md:grid-cols-2 gap-8">
+                                <div class="bg-red-50 p-6 rounded-lg border border-red-200">
+                                    <h4 class="font-bold text-red-800 text-lg mb-2">Before: The Weak Post</h4>
+                                    <p class="text-sm text-slate-700 italic mb-4">"The road less traveled. #voyagesoverland #ladakh #travel"</p>
+                                    <ul class="space-y-2 text-sm text-red-700">
+                                        <li>❌ Lacks storytelling & brand differentiation.</li>
+                                        <li>❌ Passive caption with no call to engagement.</li>
+                                        <li>❌ Sub-optimal, overly broad hashtags.</li>
+                                        <li>❌ Fails to showcase the human/community element.</li>
+                                    </ul>
+                                </div>
+                                <div class="bg-green-50 p-6 rounded-lg border border-green-200">
+                                    <h4 class="font-bold text-green-800 text-lg mb-2">After: The Strategic Rewrite</h4>
+                                    <p class="text-sm text-slate-700 italic mb-4">"Day 8 of our Great Himalayan Trail... What's the most breathtaking view you've ever earned? Tell us your story! 👇"</p>
+                                    <ul class="space-y-2 text-sm text-green-700">
+                                        <li>✅ Tells a specific, compelling story.</li>
+                                        <li>✅ Asks a question to drive comments.</li>
+                                        <li>✅ Uses niche, community-focused hashtags.</li>
+                                        <li>✅ Introduces the human element (crew & travelers).</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="mt-8">
+                                <h4 class="text-center font-bold text-slate-800 mb-4">Projected Engagement Lift</h4>
+                                <div class="chart-container">
+                                    <canvas id="engagementChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="voyages-growth" class="tab-content hidden">
+                            <ul class="space-y-4 text-slate-600">
+                                <li class="flex items-start">
+                                    <span class="text-amber-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Micro-Influencer Collaborations:</strong> Partner with authentic adventure travel creators for a segment of a trip, focusing on genuine storytellers over raw follower counts.</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-amber-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Active Community Engagement:</strong> Proactively engage with accounts using niche hashtags like #OverlandingIndia to become a central voice in the community.</div>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-amber-500 font-bold mr-3 mt-1">→</span>
+                                    <div><strong class="text-slate-800">Targeted Instagram Ads:</strong> Use stunning video and photo creative in campaigns directed at users with interests in "Adventure Travel," "Camping," and followers of competitor brands.</div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="synergy" class="py-20 lg:py-24 bg-white">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl lg:text-5xl font-extrabold text-purple-900">✨ Synergy & Wildcard Ideas</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-lg text-slate-600">Unconventional initiatives to generate buzz, build deep brand equity, and create an unassailable market position.</p>
+                </div>
+                <div class="grid lg:grid-cols-3 gap-8 items-start">
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                        <h3 class="font-bold text-xl text-blue-800">Onion Insights Wildcard</h3>
+                        <h4 class="font-semibold text-lg text-slate-800 mt-2">The "Brand Undercover" LinkedIn Live Series</h4>
+                        <p class="mt-2 text-slate-600 text-sm">A quarterly live event documenting a transparent CX audit with a willing client's CEO. This masterclass in methodology would showcase expertise in real-time, generating significant buzz and high-quality leads.</p>
+                    </div>
+                    <div class="p-8 bg-purple-100 rounded-2xl border-2 border-purple-300 shadow-2xl lg:scale-105">
+                        <h3 class="font-bold text-xl text-purple-800">The Synergy Play</h3>
+                        <h4 class="font-semibold text-lg text-slate-800 mt-2">"The Storyteller's Sabbatical" Campaign</h4>
+                        <p class="mt-2 text-slate-600 text-sm">A contest hosted on Onion Insights' LinkedIn, inviting B2B leaders to share a powerful "moment of truth" story from their company. The prize? A fully paid spot on a Voyages Overland expedition.</p>
+                        <p class="mt-3 text-sm font-semibold text-purple-700">This masterstroke links both brands under the unified theme of storytelling, cross-pollinates audiences, generates UGC, and perfectly embodies the founder's dual identity.</p>
+                    </div>
+                    <div class="p-6 bg-slate-50 rounded-2xl border border-slate-200">
+                        <h3 class="font-bold text-xl text-amber-800">Voyages Overland Wildcard</h3>
+                        <h4 class="font-semibold text-lg text-slate-800 mt-2">The "Nomad-in-Residence" Program</h4>
+                        <p class="mt-2 text-slate-600 text-sm">Select one creative professional (photographer, writer) to join for a full 3-month season as an embedded storyteller. This counters influencer fatigue and generates an unparalleled library of deep, authentic, long-form content.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="bg-slate-900 text-slate-400 py-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
+            <p>Interactive Strategy Report. Designed to showcase a forward-looking digital blueprint.</p>
+            <p class="mt-2">All content derived from the provided strategy document. Images generated for illustrative purposes.</p>
+        </div>
+    </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuButton.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    mobileMenu.addEventListener('click', (e) => {
+        if (e.target.classList.contains('nav-link')) {
+            mobileMenu.classList.add('hidden');
+        }
+    });
+
+    const sections = document.querySelectorAll('section');
+    const header = document.getElementById('header');
+    const headerHeight = header.offsetHeight;
+
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop - headerHeight - 20;
+            if (pageYOffset >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href').includes(current)) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    function setupTabs(tabsContainerId, contentContainerId, tabClassName) {
+        const tabs = document.querySelectorAll(`#${tabsContainerId} .${tabClassName}`);
+        const content = document.querySelectorAll(`#${contentContainerId} .tab-content`);
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(item => item.classList.remove('active'));
+                tab.classList.add('active');
+
+                const targetId = tab.dataset.target;
+                content.forEach(item => {
+                    if (item.id === targetId) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                });
+            });
+        });
+    }
+
+    setupTabs('onion-tabs', 'onion-content', 'brand-tab');
+    setupTabs('voyages-tabs', 'voyages-content', 'voyages-tab');
+
+    const carousel = document.getElementById('insta-carousel');
+    if (carousel) {
+        const slides = carousel.querySelectorAll('.carousel-item');
+        const prevButton = carousel.querySelector('.carousel-prev');
+        const nextButton = carousel.querySelector('.carousel-next');
+        let currentIndex = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                if (i === index) {
+                    slide.classList.remove('hidden');
+                    slide.classList.add('active');
+                } else {
+                    slide.classList.add('hidden');
+                    slide.classList.remove('active');
+                }
+            });
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            showSlide(currentIndex);
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slides.length;
+            showSlide(currentIndex);
+        });
+    }
+
+    const ctx = document.getElementById('engagementChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Likes', 'Comments', 'Saves'],
+                datasets: [{
+                    label: 'Before',
+                    data: [350, 8, 15],
+                    backgroundColor: 'rgba(239, 68, 68, 0.6)',
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    borderWidth: 1
+                }, {
+                    label: 'After (Projected)',
+                    data: [550, 45, 90],
+                    backgroundColor: 'rgba(34, 197, 94, 0.6)',
+                    borderColor: 'rgba(34, 197, 94, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                           color: 'rgba(203, 213, 225, 0.3)'
+                        }
+                    },
+                    x: {
+                         grid: {
+                           display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    title: {
+                        display: true,
+                        text: 'Post Performance: Before vs. After'
+                    }
+                }
+            }
+        });
+    }
+});
+</script>
+</body>
+</html>
